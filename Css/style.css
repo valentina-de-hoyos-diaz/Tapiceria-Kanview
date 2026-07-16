@@ -1,0 +1,99 @@
+/* === Kanview Design Tokens ===
+   Subject: artisan upholstery workshop restoring furniture.
+   Direction: atelier atmosphere — canvas, thread, indigo dye, measured cuts.
+   Avoided default: warm cream + Playfair + terracotta.
+*/
+:root {
+  /* Surface */
+  --canvas: #F2F0EA;
+  --paper: #FAFAF8;
+  --workbench: #E6E2D8;
+
+  /* Color */
+  --ink: #1A1816;
+  --ink-soft: rgba(26, 24, 22, 0.72);
+  --ink-muted: rgba(26, 24, 22, 0.48);
+  --taupe: #7D6B5B;
+  --taupe-light: #9A8B7D;
+  --thread: #B87333;
+  --thread-deep: #9A5D27;
+  --indigo: #2E3A59;
+  --indigo-deep: #1F2638;
+
+  /* Type */
+  --font-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+
+  /* Layout */
+  --nav-height: 72px;
+  --container-max: 1280px;
+  --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* === Reset === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--canvas);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+}
+
+::selection {
+  background-color: var(--thread);
+  color: var(--paper);
+}
+
+/* === Focus === */
+:focus-visible {
+  outline: 2px solid var(--thread);
+  outline-offset: 3px;
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

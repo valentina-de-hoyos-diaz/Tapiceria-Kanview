@@ -1,0 +1,423 @@
+/* === Hero Section ===
+   Thesis: the camera penetrates the sofa, revealing the craft inside.
+*/
+.hero {
+  height: 220vh;
+  position: relative;
+  background: var(--canvas);
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Spacer for scroll-driven animation */
+.hero__spacer {
+  height: 120vh;
+}
+
+/* === Sofa Scene — full viewport === */
+.sofa-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--canvas);
+}
+
+/* Reveal content — hidden inside the sofa */
+.sofa-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.sofa-reveal__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--thread);
+  margin-bottom: 1rem;
+}
+
+.sofa-reveal__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 500;
+  color: var(--paper);
+  line-height: 1.05;
+  max-width: 700px;
+  margin-bottom: 1.2rem;
+}
+
+.sofa-reveal__text {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(250, 250, 248, 0.78);
+  max-width: 520px;
+  margin-bottom: 2.2rem;
+}
+
+.sofa-reveal__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* Buttons */
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.2rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.hero__btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero__btn:active {
+  transform: translateY(0);
+}
+
+.hero__btn--primary {
+  background: var(--thread);
+  color: var(--paper);
+  box-shadow: 0 4px 18px rgba(184, 115, 51, 0.35);
+}
+
+.hero__btn--primary:hover {
+  background: var(--thread-deep);
+  box-shadow: 0 8px 28px rgba(154, 93, 39, 0.45);
+}
+
+.hero__btn--secondary {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid rgba(250, 250, 248, 0.55);
+}
+
+.hero__btn--secondary:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+/* === Hero overlay — initial thesis on top of the sofa === */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  pointer-events: none;
+  transition: none;
+}
+
+.hero-overlay__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--paper);
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+
+.hero-overlay__title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 500;
+  color: var(--paper);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.6rem;
+}
+
+.hero-overlay__tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 300;
+  color: rgba(250, 250, 248, 0.8);
+  letter-spacing: 0.04em;
+  max-width: 420px;
+}
+
+/* === Sofa split wrapper === */
+.sofa-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  pointer-events: none;
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.sofa-half {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.sofa-half--left {
+  transform-origin: right center;
+  background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80');
+  background-size: 200% auto;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+
+.sofa-half--right {
+  transform-origin: left center;
+  background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80');
+  background-size: 200% auto;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+
+/* === Dark interior background (revealed when sofa opens) === */
+.sofa-inner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, #3a2e2a 0%, #1a1816 60%, #0f0d0c 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.sofa-inner-bg__grain {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(184, 115, 51, 0.08) 0%, transparent 25%),
+    radial-gradient(circle at 75% 75%, rgba(46, 58, 89, 0.12) 0%, transparent 30%);
+  background-size: 120px 120px, 180px 180px;
+}
+
+.sofa-inner-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, transparent 25%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Overlay on top of the photo for contrast and atmosphere */
+.sofa-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(26, 24, 22, 0.35) 0%,
+      rgba(26, 24, 22, 0.1) 40%,
+      rgba(26, 24, 22, 0.1) 60%,
+      rgba(26, 24, 22, 0.4) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* === Scroll hint === */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.hero-scroll-hint__text {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--paper);
+}
+
+.hero-scroll-hint__line {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--paper), transparent);
+  animation: scrollHint 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* === Tablet === */
+@media (max-width: 1024px) {
+  .hero {
+    height: 220vh;
+  }
+
+  .hero__spacer {
+    height: 120vh;
+  }
+
+  .hero-overlay__title {
+    font-size: clamp(3.5rem, 12vw, 6rem);
+  }
+
+  .hero-overlay__tagline {
+    font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  }
+
+  .sofa-reveal__title {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+  }
+
+  .sofa-reveal__text {
+    font-size: 0.95rem;
+  }
+
+  .sofa-reveal__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* === Mobile === */
+@media (max-width: 600px) {
+  .hero {
+    height: 190vh;
+  }
+
+  .hero__spacer {
+    height: 90vh;
+  }
+
+  .sofa-half--left,
+  .sofa-half--right {
+    background-size: 220% auto;
+    background-position: center center;
+  }
+
+  .hero-overlay {
+    padding: 1.2rem;
+  }
+
+  .hero-overlay__label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-overlay__title {
+    font-size: 3.2rem;
+  }
+
+  .hero-overlay__tagline {
+    font-size: 0.85rem;
+  }
+
+  .sofa-reveal {
+    padding: 1.2rem;
+  }
+
+  .sofa-reveal__eyebrow {
+    font-size: 0.65rem;
+  }
+
+  .sofa-reveal__title {
+    font-size: 1.5rem;
+    max-width: 320px;
+  }
+
+  .sofa-reveal__text {
+    font-size: 0.85rem;
+    max-width: 300px;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero__btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .hero__btn--secondary {
+    box-sizing: border-box;
+  }
+
+  .hero-scroll-hint {
+    bottom: 1.8rem;
+  }
+
+  .hero-scroll-hint__line {
+    height: 36px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sofa-half {
+    will-change: auto;
+  }
+
+  .sofa-reveal {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-overlay {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .hero-scroll-hint {
+    display: none;
+  }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanview — Tapicería Artesanal</title>
+  <meta name="description" content="Kanview — Tapicería artesanal. Transformamos tus muebles con pasión, calidad y atención al detalle." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700;6..96,800&family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="Css/style.css" />
+  <link rel="stylesheet" href="Css/menu.css" />
+  <link rel="stylesheet" href="Css/hero.css" />
+  <link rel="stylesheet" href="Css/sections.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Kanview</a>
+
+      <button
+        class="nav__toggle"
+        id="navToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" role="navigation">
+        <a href="#hero" class="nav__link">Inicio</a>
+        <a href="#taller" class="nav__link">El taller</a>
+        <a href="#servicios" class="nav__link">Servicios</a>
+        <a href="#contacto" class="nav__link nav__link--cta">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__sticky">
+
+        <div class="sofa-scene" id="sofaScene">
+          <div class="sofa-reveal" id="sofaReveal">
+            <span class="sofa-reveal__eyebrow">Taller de tapicería</span>
+            <h2 class="sofa-reveal__title">
+              Lo que se ve es tela. Lo que importa está dentro.
+            </h2>
+            <p class="sofa-reveal__text">
+              En Kanview desarmamos tu mueble pieza por pieza, rehacemos su
+              estructura y elegimos el textil que mejor le hable a su historia.
+              No lo tapizamos: lo devolvemos a la vida.
+            </p>
+            <div class="sofa-reveal__actions">
+              <a href="#contacto" class="hero__btn hero__btn--primary"
+                >Pedir una evaluación</a
+              >
+              <a href="#taller" class="hero__btn hero__btn--secondary"
+                >Ver cómo trabajamos</a
+              >
+            </div>
+          </div>
+
+          <div class="sofa-wrapper" id="sofaWrapper">
+            <div class="sofa-half sofa-half--left" id="sofaLeft"></div>
+            <div class="sofa-half sofa-half--right" id="sofaRight"></div>
+          </div>
+
+          <div class="sofa-inner-bg" id="sofaInnerBg">
+            <div class="sofa-inner-bg__grain"></div>
+            <div class="sofa-inner-bg__vignette"></div>
+          </div>
+
+          <div class="hero-overlay" id="heroOverlay">
+            <p class="hero-overlay__label">Est. 2014 · Madrid</p>
+            <h1 class="hero-overlay__title">Kanview</h1>
+            <p class="hero-overlay__tagline">
+              Tapicería que restaura lo que el tiempo desgastó
+            </p>
+          </div>
+
+          <div class="hero-scroll-hint" id="heroScrollHint">
+            <span class="hero-scroll-hint__text">Adentrémonos</span>
+            <span class="hero-scroll-hint__line"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero__spacer"></div>
+    </section>
+
+    <section class="section section--taller" id="taller">
+      <div class="section__inner">
+        <div class="section__header">
+          <span class="section__eyebrow">El proceso</span>
+          <h2 class="section__title">Dentro de cada mueble hay una historia que se puede volver a contar.</h2>
+        </div>
+
+        <div class="process">
+          <article class="process__step">
+            <span class="process__tag">Diagnóstico</span>
+            <h3 class="process__heading">Desarmar para entender</h3>
+            <p class="process__text">Revisamos el esqueleto, los muelles, la gomaespuma y la tela. Nada se tapa sin antes saber qué hay debajo.</p>
+          </article>
+
+          <article class="process__step">
+            <span class="process__tag">Estructura</span>
+            <h3 class="process__heading">Rehacer la base</h3>
+            <p class="process__text">Reparamos o reemplazamos el armazón, tensamos el sistema de suspensión y dejamos listo el cuerpo del asiento.</p>
+          </article>
+
+          <article class="process__step">
+            <span class="process__tag">Textil</span>
+            <h3 class="process__heading">Elegir la piel nueva</h3>
+            <p class="process__text">Lino, terciopelo, cuero o algo que hayas traído tú. Cortamos con margen, respetando el dibujo y la dirección de la tela.</p>
+          </article>
+
+          <article class="process__step">
+            <span class="process__tag">Acabado</span>
+            <h3 class="process__heading">Puntadas que duran</h3>
+            <p class="process__text">Tapizamos, alineamos costuras, revisamos bordes y entregamos el mueble listo para otra década de uso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--services" id="servicios">
+      <div class="section__inner">
+        <div class="section__header section__header--center">
+          <span class="section__eyebrow">Servicios</span>
+          <h2 class="section__title">Trabajos que hacemos en el taller</h2>
+        </div>
+
+        <div class="services">
+          <div class="service">
+            <h3 class="service__title">Retapizado completo</h3>
+            <p class="service__text">Desde el armazón hasta la última costura. Ideal para piezas con valor sentimental o estructura sólida.</p>
+          </div>
+          <div class="service">
+            <h3 class="service__title">Cambio de tela</h3>
+            <p class="service__text">Cuando la estructura está bien pero el tapizado necesita un nuevo color, textura o resistencia.</p>
+          </div>
+          <div class="service">
+            <h3 class="service__title">Reparación de estructura</h3>
+            <p class="service__text">Muelles flojos, madera agrietada, gomaespuma deshecha. Recuperamos la forma de sentarse.</p>
+          </div>
+          <div class="service">
+            <h3 class="service__title">Cojines y cabeceros</h3>
+            <p class="service__text">Piezas sueltas, respaldos, puffs, banquetas. También fabricamos a medida si traes el diseño.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contacto">
+      <div class="section__inner">
+        <div class="contact">
+          <div class="contact__text">
+            <span class="section__eyebrow">Contacto</span>
+            <h2 class="section__title section__title--light">Manda una foto. Te decimos qué necesita.</h2>
+            <p class="contact__lead">Cada mueble es distinto. Prefiero verlo antes de dar un presupuesto. Envíame imágenes y te respondo en un par de días.</p>
+            <a href="mailto:hola@kanview.es" class="contact__email">hola@kanview.es</a>
+            <p class="contact__address">Calle de la Palma, 14 · Madrid</p>
+          </div>
+
+          <form class="contact__form" action="#" method="post">
+            <label class="contact__field">
+              <span class="contact__label">Nombre</span>
+              <input type="text" name="name" class="contact__input" placeholder="Cómo te llamas" required />
+            </label>
+            <label class="contact__field">
+              <span class="contact__label">Email</span>
+              <input type="email" name="email" class="contact__input" placeholder="tu@email.com" required />
+            </label>
+            <label class="contact__field">
+              <span class="contact__label">Mensaje</span>
+              <textarea name="message" class="contact__input contact__input--textarea" rows="5" placeholder="Cuéntame qué mueble quieres restaurar" required></textarea>
+            </label>
+            <button type="submit" class="contact__submit">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__logo">Kanview</p>
+      <p class="footer__copy">Taller de tapicería artesanal · Madrid</p>
+    </div>
+  </footer>
+
+  <script type="module" src="Js/main.js"></script>
+</body>
+</html>
